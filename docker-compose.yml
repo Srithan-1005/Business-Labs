@@ -1,0 +1,91 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ai_tech_consultant
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/migrations/001_init_postgres.sql:/docker-entrypoint-initdb.d/001_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  task1-knowledge-brain:
+    build: ./task1-knowledge-brain
+    ports:
+      - "8001:8001"
+    environment:
+      APP_ENV: production
+      DEMO_MODE: ${DEMO_MODE:-true}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@postgres:5432/ai_tech_consultant
+      DAILY_REFRESH_ENABLED: ${DAILY_REFRESH_ENABLED:-true}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  task2-inbox-agent:
+    build: ./task2-inbox-agent
+    ports:
+      - "8002:8002"
+    environment:
+      PORT: 8002
+      DEMO_MODE: ${DEMO_MODE:-true}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      TASK1_API_URL: http://task1-knowledge-brain:8001
+    depends_on:
+      task1-knowledge-brain:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:8002/health').then(r => process.exit(r.ok ? 0 : 1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  task3-meeting-to-scope:
+    build: ./task3-meeting-to-scope
+    ports:
+      - "8003:8003"
+    environment:
+      APP_ENV: production
+      DEMO_MODE: ${DEMO_MODE:-true}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@postgres:5432/ai_tech_consultant
+      TASK1_API_URL: http://task1-knowledge-brain:8001
+    depends_on:
+      postgres:
+        condition: service_healthy
+      task1-knowledge-brain:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8003/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_TASK1_URL: http://localhost:8001
+      NEXT_PUBLIC_TASK2_URL: http://localhost:8002
+      NEXT_PUBLIC_TASK3_URL: http://localhost:8003
+    depends_on:
+      - task1-knowledge-brain
+      - task2-inbox-agent
+      - task3-meeting-to-scope
+
+volumes:
+  pgdata:

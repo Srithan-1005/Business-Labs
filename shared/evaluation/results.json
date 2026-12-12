@@ -1,0 +1,115 @@
+{
+  "generated_at": "2026-12-11T18:16:15.874583+00:00",
+  "mode": "demo",
+  "tasks": {
+    "Task 1: Knowledge Brain": {
+      "total_cases": 20,
+      "passed": 19,
+      "pass_rate": 0.95,
+      "avg_latency_ms": 5.85,
+      "total_cost_usd": 0.0
+    },
+    "Task 2: Inbox Agent": {
+      "total_cases": 25,
+      "passed": 15,
+      "pass_rate": 0.6,
+      "avg_latency_ms": 2,
+      "total_cost_usd": 0.0
+    },
+    "Task 3: Meeting to Scope": {
+      "total_cases": 20,
+      "passed": 20,
+      "pass_rate": 1.0,
+      "avg_latency_ms": 3.15,
+      "total_cost_usd": 0.0
+    }
+  },
+  "model_comparisons": [
+    {
+      "model_id": "claude-sonnet-4-20250514",
+      "task": "Task 1: Knowledge Brain",
+      "cases": 20,
+      "passed": 19,
+      "pass_rate": 0.95,
+      "avg_latency_ms": 5.85,
+      "mode": "demo"
+    },
+    {
+      "model_id": "claude-haiku-4-20250514",
+      "task": "Task 1: Knowledge Brain",
+      "cases": 20,
+      "passed": 19,
+      "pass_rate": 0.95,
+      "avg_latency_ms": 4.85,
+      "mode": "demo"
+    },
+    {
+      "model_id": "claude-haiku-4-20250514",
+      "task": "Task 2: Inbox Agent",
+      "cases": 25,
+      "passed": 15,
+      "pass_rate": 0.6,
+      "avg_latency_ms": 2,
+      "mode": "demo"
+    },
+    {
+      "model_id": "claude-sonnet-4-20250514",
+      "task": "Task 3: Meeting to Scope",
+      "cases": 20,
+      "passed": 20,
+      "pass_rate": 1.0,
+      "avg_latency_ms": 3.15,
+      "mode": "demo"
+    }
+  ],
+  "failures": [
+    {
+      "case_id": "T1-15 (claude-sonnet-4-20250514)",
+      "reason": "Expected answer=False, got review=False"
+    },
+    {
+      "case_id": "T1-15 (claude-haiku-4-20250514)",
+      "reason": "Expected answer=False, got review=False"
+    },
+    {
+      "case_id": "EMAIL-004",
+      "reason": "Expected product_how_to, got account_configuration"
+    },
+    {
+      "case_id": "EMAIL-005",
+      "reason": "Expected product_how_to, got complaint"
+    },
+    {
+      "case_id": "EMAIL-008",
+      "reason": "Expected technical_support, got complaint"
+    },
+    {
+      "case_id": "EMAIL-009",
+      "reason": "Expected technical_support, got product_how_to"
+    },
+    {
+      "case_id": "EMAIL-010",
+      "reason": "Expected technical_support, got account_configuration"
+    },
+    {
+      "case_id": "EMAIL-011",
+      "reason": "Expected technical_support, got product_how_to"
+    },
+    {
+      "case_id": "EMAIL-012",
+      "reason": "Expected account_configuration, got product_how_to"
+    },
+    {
+      "case_id": "EMAIL-014",
+      "reason": "Expected account_configuration, got product_how_to"
+    },
+    {
+      "case_id": "EMAIL-016",
+      "reason": "Expected account_configuration, got product_how_to"
+    },
+    {
+      "case_id": "EMAIL-020",
+      "reason": "Expected refund_request, got urgent_sensitive"
+    }
+  ]
+}
